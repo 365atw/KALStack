@@ -10,7 +10,7 @@ Taxonomy L214: "**σ** | the nontrivial automorphism of ℚ(√5), √5 ↦ −�
 `QuadraticAlgebra ℚ 1 1` is ℚ(√5), `star` is σ, and `QuadraticAlgebra.lift`
 at φ and at ψ is the two real embeddings. Trace and norm are Mathlib's.
 
-The coil faces stay over ℝ (KL18). This module does not identify `ωⁿ` inside
+The coil faces stay over ℝ (KAL18). This module does not identify `ωⁿ` inside
 ℚ(√5) with the real power `φⁿ`.
 -/
 public import Mathlib

@@ -634,7 +634,7 @@ def criticalPoint (t : ℝ) : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
 
 /-- Alpha. The free direction of this ride is its real part, constantly `1/2`.
 
-KL10 `conserved_coord` is this shape for a gradient flow. It is not applied: this
+KAL10 `conserved_coord` is this shape for a gradient flow. It is not applied: this
 path is not a solution of `ẋ = -Γ∇J`. -/
 theorem alphaForced (t : ℝ) : (criticalPoint t).re = 1 / 2 := by
   simp [criticalPoint, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re,

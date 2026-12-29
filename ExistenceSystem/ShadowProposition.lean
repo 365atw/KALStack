@@ -1,16 +1,16 @@
 module
 
-public import ExistenceSystem.KL6
-public import ExistenceSystem.KL7
-public import ExistenceSystem.KL9
-public import ExistenceSystem.KL10
+public import ExistenceSystem.KAL6
+public import ExistenceSystem.KAL7
+public import ExistenceSystem.KAL9
+public import ExistenceSystem.KAL10
 
 /-!
 # The protected direction and the proposed bridge
 
 The first section packages four results of Kari A Light's system, keeping their
 hypotheses. The second gives a proposed test for another construction. In
-particular, the restoring slope belongs to the determined direction. KL6 says
+particular, the restoring slope belongs to the determined direction. KAL6 says
 that the uniform free direction is flat.
 
 `ProposedBridge` names a question. Only the version with an additional
@@ -40,8 +40,8 @@ structure Protected (F : Submodule ℝ E) (v : E) (J : E → ℝ) (γ : ℝ → 
   mixed : ∀ x, ∀ w ∈ F, fderiv ℝ (fun y => fderiv ℝ J y w) x = 0
   conserved : ∀ s t, ⟪v, γ s⟫ = ⟪v, γ t⟫
 
-/-- KL7 and KL10 apply to the same free direction. KL9 gives the field mean
-under its rate and flux hypotheses. KL6 gives flatness term by term for every
+/-- KAL7 and KAL10 apply to the same free direction. KAL9 gives the field mean
+under its rate and flux hypotheses. KAL6 gives flatness term by term for every
 closed family. No identification of the field model with the abstract flow,
 or derivation of the full potential from a single term, is required. -/
 theorem protected_direction [CompleteSpace E]
@@ -55,13 +55,13 @@ theorem protected_direction [CompleteSpace E]
     Protected F v J γ ∧
     (∀ s t, mean s = mean t) ∧
     (∀ {M : ℕ} (c : Fin M → Fin 6 → ℤ), (∑ m, c m) = 0 → ∀ A : ℂ,
-      (∀ w, KL6.phasonTerm c A w = A) ∧
-      (∀ w, fderiv ℝ (KL6.phasonTerm c A) w = 0) ∧
-      (∀ k : ℕ, k ≠ 0 → iteratedFDeriv ℝ k (KL6.phasonTerm c A) = 0)) := by
-  refine ⟨⟨hv, hne, hInv, ?_, ?_⟩, KL9.mean_conserved mean μ flux hrate hflux,
-    fun c hc A => KL6.no_pinning c hc A⟩
-  · exact fun x _ hw => KL7.mixed_hessian_block_vanishes F J hInv hJ.differentiable_one x hw
-  · exact KL10.conserved_coord hJ (fun x s => hInv x _ (F.smul_mem s hv)) hsym heig hflow
+      (∀ w, KAL6.phasonTerm c A w = A) ∧
+      (∀ w, fderiv ℝ (KAL6.phasonTerm c A) w = 0) ∧
+      (∀ k : ℕ, k ≠ 0 → iteratedFDeriv ℝ k (KAL6.phasonTerm c A) = 0)) := by
+  refine ⟨⟨hv, hne, hInv, ?_, ?_⟩, KAL9.mean_conserved mean μ flux hrate hflux,
+    fun c hc A => KAL6.no_pinning c hc A⟩
+  · exact fun x _ hw => KAL7.mixed_hessian_block_vanishes F J hInv hJ.differentiable_one x hw
+  · exact KAL10.conserved_coord hJ (fun x s => hInv x _ (F.smul_mem s hv)) hsym heig hflow
 
 /-! ## Proposed comparison with another construction -/
 

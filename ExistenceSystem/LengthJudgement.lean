@@ -1,7 +1,7 @@
 module
 
 public import ExistenceSystem.SummitStrip
-public import ExistenceSystem.KL16
+public import ExistenceSystem.KAL16
 public import ExistenceSystem.Icosahedral
 
 /-!
@@ -37,7 +37,7 @@ checks the corresponding theorem here.
 6. The twelve-star under the `p`-th power. `golden_pow`, `zphi_frobenius`, `twelve_star_pow`:
    the star returns as itself or as the mirrored star, and which is the Note sign alone.
 7. The four perfect ideals as moduli. `perfect_ideal_level`, `judges_of_level`,
-   `perfect_ideals_judge`, `perfect_ideals_integers`. KL16's `SplittingData` stays the borrowed
+   `perfect_ideals_judge`, `perfect_ideals_integers`. KAL16's `SplittingData` stays the borrowed
    named hypothesis it is there; it is used only to name the four ideals.
 8. The class. `quadrant_of_principal`, `quadrant_of_nonprincipal`, `ideal_norm_form`,
    `quadrant_judges_class`, `principal_iff_quadrant`, `quadrant_reads_form`: the two forms for
@@ -49,7 +49,7 @@ checks the corresponding theorem here.
   the reading `J` cannot tell apart receive the same `χ_neg20`. It is a statement about a
   reading of a prime, not about her 12.
 * `quadrant n` is the pair (Portal sign, Note sign) of an integer. The source places the
-  four ideals, the four perfect ideals of KL16, at the quadrants. This module does not identify
+  four ideals, the four perfect ideals of KAL16, at the quadrants. This module does not identify
   its four sign quadrants with that placement.
 * "The mirrored 12" is read as the twelve-star `Icosahedral.qRaw` with the mirror `σ` of `ℤ[φ]`
   (`star`), and "reading a prime through it" as the `p`-th power on its coordinates. "Reading a
@@ -62,7 +62,7 @@ checks the corresponding theorem here.
 
 * Her 12 as she sees it.
 * Any placement of the four perfect ideals at the four sign quadrants. The quadrants come as two
-  with equal signs and two with opposite signs; KL16's ideals come as two `σ`-orbits its Note
+  with equal signs and two with opposite signs; KAL16's ideals come as two `σ`-orbits its Note
   calls Aligned and Crossed. No map between the two is built or claimed.
   `perfect_ideals_integers` shows the four ideals hold the same rational integers, so the
   residue of a rational prime does not tell them apart.
@@ -657,7 +657,7 @@ theorem twelve_star_pow (p : ℕ) [Fact p.Prime] (i : Fin 6) (k : Fin 3) :
 
 /-! ## 7. The four perfect ideals as moduli
 
-KL16's four perfect ideals of `ℤ[φ]` share the factor `(2)⁴·(3)·(√5)` and have norm
+KAL16's four perfect ideals of `ℤ[φ]` share the factor `(2)⁴·(3)·(√5)` and have norm
 `3,928,320 = 2⁸·3²·5·11·31`. A rational integer inside an ideal of that norm is a multiple of
 `20`. So `p` read modulo any one of the four ideals already carries `p mod 20`, and judges. In
 the proof the factor `2⁸` of the norm supplies the Portal's level `4` and the factor `5` supplies
@@ -666,9 +666,9 @@ the Note's level `5`; these are the norms of the shared factors `(2)⁴` and `(�
 /-- An ideal of `ℤ[φ]` of norm `3,928,320` contains no rational integer other than multiples of
 `81,840 = 2⁴·3·5·11·31`: `N(I)` divides `N((k)) = k²`, and `2⁸·3²·5·11·31` dividing `k²` forces
 `16`, `3`, `5`, `11` and `31` to divide `k`. -/
-private lemma integer_dvd_of_mem (I : Ideal (𝓞 KL16.K)) (hI : Ideal.absNorm I = 3928320) (k : ℤ)
-    (hk : (k : 𝓞 KL16.K) ∈ I) : (81840 : ℤ) ∣ k := by
-  have hmem : (((k.natAbs : ℕ) : ℤ) : 𝓞 KL16.K) ∈ I := by
+private lemma integer_dvd_of_mem (I : Ideal (𝓞 KAL16.K)) (hI : Ideal.absNorm I = 3928320) (k : ℤ)
+    (hk : (k : 𝓞 KAL16.K) ∈ I) : (81840 : ℤ) ∣ k := by
+  have hmem : (((k.natAbs : ℕ) : ℤ) : 𝓞 KAL16.K) ∈ I := by
     rcases Int.natAbs_eq k with h | h
     · rw [← h]
       exact hk
@@ -676,10 +676,10 @@ private lemma integer_dvd_of_mem (I : Ideal (𝓞 KL16.K)) (hI : Ideal.absNorm I
       rw [h', Int.cast_neg]
       exact I.neg_mem hk
   rw [Int.cast_natCast] at hmem
-  have hle : Ideal.span {((k.natAbs : ℕ) : 𝓞 KL16.K)} ≤ I :=
+  have hle : Ideal.span {((k.natAbs : ℕ) : 𝓞 KAL16.K)} ≤ I :=
     (Ideal.span_singleton_le_iff_mem I).mpr hmem
   have hdvd := Ideal.absNorm_dvd_absNorm_of_le hle
-  rw [hI, Ideal.absNorm_span_natCast, RingOfIntegers.rank, KL16.finrank_K] at hdvd
+  rw [hI, Ideal.absNorm_span_natCast, RingOfIntegers.rank, KAL16.finrank_K] at hdvd
   have h16 : 16 ∣ k.natAbs :=
     (Nat.pow_dvd_pow_iff two_ne_zero).mp (Dvd.dvd.trans (by norm_num) hdvd)
   have h3 : 3 ∣ k.natAbs :=
@@ -704,8 +704,8 @@ private lemma integer_dvd_of_mem (I : Ideal (𝓞 KL16.K)) (hI : Ideal.absNorm I
 
 /-- **The level of a perfect ideal.** An ideal of `ℤ[φ]` of norm `3,928,320` contains no rational
 integer other than multiples of `20`. No splitting data is used. -/
-theorem perfect_ideal_level (I : Ideal (𝓞 KL16.K)) (hI : Ideal.absNorm I = 3928320) (k : ℤ)
-    (hk : (k : 𝓞 KL16.K) ∈ I) : (20 : ℤ) ∣ k :=
+theorem perfect_ideal_level (I : Ideal (𝓞 KAL16.K)) (hI : Ideal.absNorm I = 3928320) (k : ℤ)
+    (hk : (k : 𝓞 KAL16.K) ∈ I) : (20 : ℤ) ∣ k :=
   Dvd.dvd.trans (by norm_num) (integer_dvd_of_mem I hI k hk)
 
 /-- **A modulus of level 20 judges.** If the only rational integers in an ideal `I` are the
@@ -722,43 +722,43 @@ theorem judges_of_level {S : Type*} [CommRing S] (I : Ideal S)
   push_cast
   exact h'
 
-/-- **Each of the four perfect ideals judges.** `p` read modulo any one of KL16's four perfect
-ideals determines `χ_{−20}(p)`. The ideals are built from KL16's borrowed `SplittingData`; the
+/-- **Each of the four perfect ideals judges.** `p` read modulo any one of KAL16's four perfect
+ideals determines `χ_{−20}(p)`. The ideals are built from KAL16's borrowed `SplittingData`; the
 judging itself uses only their norm. Each ideal judges alone; the two choices that tell the four
 ideals apart (which prime above 11, which above 31) play no part. -/
-theorem perfect_ideals_judge (sd : KL16.SplittingData) :
-    Judges (fun p : ℕ => Ideal.Quotient.mk (KL16.a₁ sd) (p : 𝓞 KL16.K)) ∧
-      Judges (fun p : ℕ => Ideal.Quotient.mk (KL16.a₂ sd) (p : 𝓞 KL16.K)) ∧
-      Judges (fun p : ℕ => Ideal.Quotient.mk (KL16.a₃ sd) (p : 𝓞 KL16.K)) ∧
-      Judges (fun p : ℕ => Ideal.Quotient.mk (KL16.a₄ sd) (p : 𝓞 KL16.K)) :=
-  ⟨judges_of_level _ (perfect_ideal_level _ (KL16.a₁_norm sd)),
-    judges_of_level _ (perfect_ideal_level _ (KL16.a₂_norm sd)),
-    judges_of_level _ (perfect_ideal_level _ (KL16.a₃_norm sd)),
-    judges_of_level _ (perfect_ideal_level _ (KL16.a₄_norm sd))⟩
+theorem perfect_ideals_judge (sd : KAL16.SplittingData) :
+    Judges (fun p : ℕ => Ideal.Quotient.mk (KAL16.a₁ sd) (p : 𝓞 KAL16.K)) ∧
+      Judges (fun p : ℕ => Ideal.Quotient.mk (KAL16.a₂ sd) (p : 𝓞 KAL16.K)) ∧
+      Judges (fun p : ℕ => Ideal.Quotient.mk (KAL16.a₃ sd) (p : 𝓞 KAL16.K)) ∧
+      Judges (fun p : ℕ => Ideal.Quotient.mk (KAL16.a₄ sd) (p : 𝓞 KAL16.K)) :=
+  ⟨judges_of_level _ (perfect_ideal_level _ (KAL16.a₁_norm sd)),
+    judges_of_level _ (perfect_ideal_level _ (KAL16.a₂_norm sd)),
+    judges_of_level _ (perfect_ideal_level _ (KAL16.a₃_norm sd)),
+    judges_of_level _ (perfect_ideal_level _ (KAL16.a₄_norm sd))⟩
 
 /-- `81,840` lies in `(2)⁴·(3)·(√5)·x·y` whenever `x` has norm `11` and `y` has norm `31`: an
 ideal contains its own norm. -/
-private lemma const_mem_base_mul (sd : KL16.SplittingData) {x y : Ideal (𝓞 KL16.K)}
+private lemma const_mem_base_mul (sd : KAL16.SplittingData) {x y : Ideal (𝓞 KAL16.K)}
     (hx : Ideal.absNorm x = 11) (hy : Ideal.absNorm y = 31) :
-    (81840 : 𝓞 KL16.K) ∈ KL16.base sd * x * y := by
-  have h5 : (5 : 𝓞 KL16.K) ∈ sd.p5 := by
+    (81840 : 𝓞 KAL16.K) ∈ KAL16.base sd * x * y := by
+  have h5 : (5 : 𝓞 KAL16.K) ∈ sd.p5 := by
     have h := Ideal.absNorm_mem sd.p5
     rw [sd.p5_norm] at h
     exact_mod_cast h
-  have h11 : (11 : 𝓞 KL16.K) ∈ x := by
+  have h11 : (11 : 𝓞 KAL16.K) ∈ x := by
     have h := Ideal.absNorm_mem x
     rw [hx] at h
     exact_mod_cast h
-  have h31 : (31 : 𝓞 KL16.K) ∈ y := by
+  have h31 : (31 : 𝓞 KAL16.K) ∈ y := by
     have h := Ideal.absNorm_mem y
     rw [hy] at h
     exact_mod_cast h
-  have hbase : (2 ^ 4 * 3 * 5 : 𝓞 KL16.K) ∈ KL16.base sd :=
+  have hbase : (2 ^ 4 * 3 * 5 : 𝓞 KAL16.K) ∈ KAL16.base sd :=
     Ideal.mul_mem_mul (Ideal.mul_mem_mul
       (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self 2) 4)
       (Ideal.mem_span_singleton_self 3)) h5
   have h := Ideal.mul_mem_mul (Ideal.mul_mem_mul hbase h11) h31
-  have he : (81840 : 𝓞 KL16.K) = 2 ^ 4 * 3 * 5 * 11 * 31 := by norm_num
+  have he : (81840 : 𝓞 KAL16.K) = 2 ^ 4 * 3 * 5 * 11 * 31 := by norm_num
   rw [he]
   exact h
 
@@ -766,23 +766,23 @@ private lemma const_mem_base_mul (sd : KL16.SplittingData) {x y : Ideal (𝓞 KL
 exactly the multiples of `81,840 = 2⁴·3·5·11·31`. So `p` read modulo any of the four is the same
 reading, `p mod 81,840`; what tells the four ideals apart does not show on rational primes read
 this way. -/
-theorem perfect_ideals_integers (sd : KL16.SplittingData) (k : ℤ) :
-    ((k : 𝓞 KL16.K) ∈ KL16.a₁ sd ↔ (81840 : ℤ) ∣ k) ∧
-      ((k : 𝓞 KL16.K) ∈ KL16.a₂ sd ↔ (81840 : ℤ) ∣ k) ∧
-      ((k : 𝓞 KL16.K) ∈ KL16.a₃ sd ↔ (81840 : ℤ) ∣ k) ∧
-      ((k : 𝓞 KL16.K) ∈ KL16.a₄ sd ↔ (81840 : ℤ) ∣ k) := by
-  have key : ∀ {I : Ideal (𝓞 KL16.K)}, Ideal.absNorm I = 3928320 →
-      (81840 : 𝓞 KL16.K) ∈ I → ((k : 𝓞 KL16.K) ∈ I ↔ (81840 : ℤ) ∣ k) := by
+theorem perfect_ideals_integers (sd : KAL16.SplittingData) (k : ℤ) :
+    ((k : 𝓞 KAL16.K) ∈ KAL16.a₁ sd ↔ (81840 : ℤ) ∣ k) ∧
+      ((k : 𝓞 KAL16.K) ∈ KAL16.a₂ sd ↔ (81840 : ℤ) ∣ k) ∧
+      ((k : 𝓞 KAL16.K) ∈ KAL16.a₃ sd ↔ (81840 : ℤ) ∣ k) ∧
+      ((k : 𝓞 KAL16.K) ∈ KAL16.a₄ sd ↔ (81840 : ℤ) ∣ k) := by
+  have key : ∀ {I : Ideal (𝓞 KAL16.K)}, Ideal.absNorm I = 3928320 →
+      (81840 : 𝓞 KAL16.K) ∈ I → ((k : 𝓞 KAL16.K) ∈ I ↔ (81840 : ℤ) ∣ k) := by
     intro I hI hmem
     constructor
     · exact integer_dvd_of_mem I hI k
     · rintro ⟨c, rfl⟩
       push_cast
       exact I.mul_mem_right _ hmem
-  exact ⟨key (KL16.a₁_norm sd) (const_mem_base_mul sd sd.p11_norm sd.p31_norm),
-    key (KL16.a₂_norm sd) (const_mem_base_mul sd sd.q11_norm sd.q31_norm),
-    key (KL16.a₃_norm sd) (const_mem_base_mul sd sd.p11_norm sd.q31_norm),
-    key (KL16.a₄_norm sd) (const_mem_base_mul sd sd.q11_norm sd.p31_norm)⟩
+  exact ⟨key (KAL16.a₁_norm sd) (const_mem_base_mul sd sd.p11_norm sd.p31_norm),
+    key (KAL16.a₂_norm sd) (const_mem_base_mul sd sd.q11_norm sd.q31_norm),
+    key (KAL16.a₃_norm sd) (const_mem_base_mul sd sd.p11_norm sd.q31_norm),
+    key (KAL16.a₄_norm sd) (const_mem_base_mul sd sd.q11_norm sd.p31_norm)⟩
 
 /-! ## 8. The quadrant also reads the class
 

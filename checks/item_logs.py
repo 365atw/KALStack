@@ -4,8 +4,8 @@
 Interface:
   checks/item-logs.sh
       Record every item named in checks/PrintAxioms.lean.
-  checks/item-logs.sh KL13
-      Record only KL13. Does not rewrite other items' logs.
+  checks/item-logs.sh KAL13
+      Record only KAL13. Does not rewrite other items' logs.
 
 Both forms run `lake build` once and `lake env lean checks/PrintAxioms.lean`
 once. The build log keeps the success line (not linter warnings). The axiom

@@ -8,7 +8,7 @@ Note L1061: "The fold of the two conjugate faces is an exact whole number,
 Reference [68] (L1407): "The identity φⁿ + σ(φ)ⁿ = Lₙ".
 
 This module defines `L₀ = 2`, `L₁ = 1`, `Lₙ₊₂ = Lₙ₊₁ + Lₙ` and proves the identity over ℝ.
-The coil reading `n = 3k` stays in KL18; it is not rebuilt here.
+The coil reading `n = 3k` stays in KAL18; it is not rebuilt here.
 -/
 public import Mathlib
 
