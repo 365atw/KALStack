@@ -12,7 +12,7 @@ named proposition `stripZeroFree` (`SummitStrip`), and proves
 
 so any proposition strong enough to force every nontrivial zero onto `Re = 1/2` is exactly
 RH-strength (`data/summit-force-s1/report.md`, §2). This module records, in the repo's own
-named-frontier discipline (the pattern of KL16's `ExhaustiveToBound` and KL19's `LIClassEqualFreq`:
+named-frontier discipline (the pattern of KAL16's `ExhaustiveToBound` and KAL19's `LIClassEqualFreq`:
 a named `Prop`, a PROVED adapter, NEVER a `sorry`, never a false "reduction"), the captain's two
 routes from the scout report as three faces of that one lock.
 
@@ -35,7 +35,7 @@ exactly where it sits.
   (Report §3, §6.2.)
 - Route 2, counting (method of carrying). `ZeroCount` carries the discreteness of the zeros (finitely
   many up to each height — a genuine theorem, not in Mathlib for this product; carried as a named
-  structure, the KL16 `SplittingData` pattern). From it the on-line count `N₀(T)`, total count
+  structure, the KAL16 `SplittingData` pattern). From it the on-line count `N₀(T)`, total count
   `N(T)`, and the `Prop` `CountsAgree` (`N₀(T) = N(T) ∀T`) are defined and the adapter
   `countsAgree_iff_stripZeroFree` is PROVED:
   `N₀(T) = N(T) ∀T ⟺ stripZeroFree`. The functional-equation symmetry gives `N(T)` as a global
@@ -171,7 +171,7 @@ not a lever.
 
 Discreteness of the zeros (finitely many up to each height) is a genuine theorem — zeros of a nonzero
 holomorphic function are isolated — not available in Mathlib for this product. It is carried as the
-named structure `ZeroCount`, the KL16 `SplittingData` pattern: never a `sorry`, never an axiom. Given
+named structure `ZeroCount`, the KAL16 `SplittingData` pattern: never a `sorry`, never an axiom. Given
 it, the counting adapter is fully PROVED. -/
 
 /-- The carried discreteness frontier: a family of finite sets of the nontrivial zeros, `zeros T`

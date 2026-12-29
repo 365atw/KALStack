@@ -3,17 +3,17 @@
 Kari A Light’s proposition to Levent Alpöge
 
 > The object behind the shadows carries a protected direction - one that stays exactly fixed while everything else moves.
-> In my system it exists and is proved (KL9 mean_conserved, KL10 conserved_coord, KL7 mixed_hessian_block_vanishes, KL6 no_pinning).
+> In my system it exists and is proved (KAL9 mean_conserved, KAL10 conserved_coord, KAL7 mixed_hessian_block_vanishes, KAL6 no_pinning).
 > I propose we find it in your construction; if it is there, your definition and my object are the same thing.
 
 ## What Lean checks
 
 [`protected_direction`](../ExistenceSystem/ShadowProposition.lean) brings together four results under their original hypotheses.
 
-- **KL6** — For each closed family of indices, a uniform shift leaves the term unchanged. Every positive-order derivative in the shift vanishes.
-- **KL7** — If the potential is invariant under free shifts, the mixed derivative with a free direction vanishes everywhere.
-- **KL10** — Along a gradient flow of this continuously differentiable potential, the coordinate along a free direction stays fixed when the constant symmetric mobility sends that direction to a multiple of itself.
-- **KL9** — The field mean stays fixed when its rate is proportional to the net flux and that flux is zero.
+- **KAL6** — For each closed family of indices, a uniform shift leaves the term unchanged. Every positive-order derivative in the shift vanishes.
+- **KAL7** — If the potential is invariant under free shifts, the mixed derivative with a free direction vanishes everywhere.
+- **KAL10** — Along a gradient flow of this continuously differentiable potential, the coordinate along a free direction stays fixed when the constant symmetric mobility sends that direction to a multiple of itself.
+- **KAL9** — The field mean stays fixed when its rate is proportional to the net flux and that flux is zero.
 
 The proof takes the direction and the flow as inputs. It allows other coordinates to move. The field mean and the abstract flow coordinate have separate proofs.
 
@@ -37,4 +37,4 @@ lake build
 checks/item-logs.sh ShadowProposition
 ```
 
-Open [ShadowProposition.lean](../ExistenceSystem/ShadowProposition.lean) alongside [KL6](../ExistenceSystem/KL6.lean), [KL7](../ExistenceSystem/KL7.lean), [KL9](../ExistenceSystem/KL9.lean) and [KL10](../ExistenceSystem/KL10.lean). The [axiom log](../logs/ShadowProposition-print-axioms.log) covers both proved statements. The bridge is a definition, with no proof assumed.
+Open [ShadowProposition.lean](../ExistenceSystem/ShadowProposition.lean) alongside [KAL6](../ExistenceSystem/KAL6.lean), [KAL7](../ExistenceSystem/KAL7.lean), [KAL9](../ExistenceSystem/KAL9.lean) and [KAL10](../ExistenceSystem/KAL10.lean). The [axiom log](../logs/ShadowProposition-print-axioms.log) covers both proved statements. The bridge is a definition, with no proof assumed.

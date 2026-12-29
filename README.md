@@ -8,7 +8,7 @@ The mathematics of THE EXACT AND FREE SYSTEM is by Kari A Light.
 
 [The protected direction](docs/shadow-proposition.md) presents her collaboration proposal and a separate sufficient condition for pinning zeros to the line.
 
-## KL1 — the per-dimension uniqueness result (`ExistenceSystem/KL1.lean`)
+## KAL1 — the per-dimension uniqueness result (`ExistenceSystem/KAL1.lean`)
 
 For every integer `n ≥ 2`, `f(x) = x^n - x - 1` has exactly one positive real root, in `(1, 2)`.
 Proved with no `sorry`, `admit`, or new axioms:
@@ -21,10 +21,10 @@ Proved with no `sorry`, `admit`, or new axioms:
 Her words are quoted beside each statement with line numbers from the Note.
 Only that mathematics is formalised; the prose on Note L86 after the mathematical sentence, and the picture in §1.2, are not encoded.
 
-## KL2 — the obstruction (`ExistenceSystem/KL2.lean`, §2.1)
+## KAL2 — the obstruction (`ExistenceSystem/KAL2.lean`, §2.1)
 
 §2.1: an exact algebraic characterisation of φ is a construction in which φ is an exact root.
-In her field `ℚ(√5) = ExistenceSystem.Quadratic.K` (`QuadraticAlgebra ℚ 1 1`, the carrier KL27 uses),
+In her field `ℚ(√5) = ExistenceSystem.Quadratic.K` (`QuadraticAlgebra ℚ 1 1`, the carrier KAL27 uses),
 that root is the generator `ω`.
 Proved with no `sorry`, `admit`, or new axioms:
 
@@ -34,7 +34,7 @@ Proved with no `sorry`, `admit`, or new axioms:
 
 Free selection is not encoded. This file closes the two-exact-functionals question only.
 
-## KL3 — the indifference theorem (`ExistenceSystem/KL3.lean`)
+## KAL3 — the indifference theorem (`ExistenceSystem/KAL3.lean`)
 
 For `V(x) = -(r/2)x² + ¼x⁴` with `r > 0`, proved with no `sorry`, `admit`, or new axioms:
 
@@ -46,7 +46,7 @@ For `V(x) = -(r/2)x² + ¼x⁴` with `r > 0`, proved with no `sorry`, `admit`, o
 Her words are quoted beside each statement with line numbers from the Note.
 Only the mathematics of the potential is formalised; the prose concepts ("least-action drive", "provably indifferent", "exogenous", the cusp step of §3.3) are not encoded.
 
-## KL10 — Lemma 4, the conservation statement (`ExistenceSystem/KL10.lean`)
+## KAL10 — Lemma 4, the conservation statement (`ExistenceSystem/KAL10.lean`)
 
 Note L104: "Every continuous symmetry of a potential is an exactly conserved quantity of the gradient flow that potential generates." The statement is known (A14/A18 — Kunin et al. — reached independently); what is new is its use, not the statement. Proved with no `sorry`, `admit`, or new axioms:
 
@@ -56,14 +56,14 @@ Note L104: "Every continuous symmetry of a potential is an exactly conserved qua
 
 Her `C¹` is `ContDiff ℝ 1`, on a complete real inner-product space. The formal statement is the body's one-parameter translation (Note L909). The list form's "every continuous symmetry", read as a general group action, is not encoded: the Note defines no such action, and A19 marks that case as a different object. The flow is a hypothesis on a curve; existence of solutions is not claimed. The prose after L911 is not encoded.
 
-## KL13 — positivity of the residual (`ExistenceSystem/KL13.lean`)
+## KAL13 — positivity of the residual (`ExistenceSystem/KAL13.lean`)
 
 The coil law `r_{k+1} = φ^{-3} r_k` is taken as given. For `r₀ > 0` and `φ^{-3} > 0`,
 `residual_pos`: `r_k > 0` for every finite `k`. Her list-form clause "no configuration is bound at
-any finite coil" names KL12's *configuration*, whose type the Note does not give; that type is not
+any finite coil" names KAL12's *configuration*, whose type the Note does not give; that type is not
 encoded.
 
-## KL14 — fixed point of the coil map (`ExistenceSystem/KL14.lean`)
+## KAL14 — fixed point of the coil map (`ExistenceSystem/KAL14.lean`)
 
 On `[0, r₀]` with `0 ≤ r₀`, by Banach (`ContractingWith` with constant `φ^{-3}`):
 
@@ -73,13 +73,13 @@ On `[0, r₀]` with `0 ≤ r₀`, by Banach (`ContractingWith` with constant `φ
 Her clause "the bound configuration exists, is unique, and is the limit of the ascent" uses that
 same undefined *configuration* type; only the fixed point and the limit are encoded.
 
-## KL15 — the trace identity (`ExistenceSystem/KL15.lean`)
+## KAL15 — the trace identity (`ExistenceSystem/KAL15.lean`)
 
 `piSwap_eq_m`: the §7.3 trace reading `π_swap(m·φ) = A' + B' = m` for every `δ`. The identity does
 not depend on the coil. The "only determinate reading" past the trace, the units criterion, the
 word *total*, and `E = mc²` are not encoded.
 
-## KL18 — THE CONJUGATE LANDING THEOREM (`ExistenceSystem/KL18.lean`)
+## KAL18 — THE CONJUGATE LANDING THEOREM (`ExistenceSystem/KAL18.lean`)
 
 Her title (Note L120). Formalised over ℝ with Mathlib's `Real.goldenRatio` (`φ`) and `Real.goldenConj`
 (`ψ = σ(φ) = 1 - φ`), proved with no `sorry`, `admit`, or new axioms:
@@ -93,20 +93,20 @@ Her title (Note L120). Formalised over ℝ with Mathlib's `Real.goldenRatio` (`�
 - `face_par_irrational`, `face_perp_irrational`: for `k ≥ 1` neither face `φ^{3k}`, `σ(φ)^{3k}` is a whole
   number (L1062)
 - `norm_pair` (`= (-1)ᵏ`), `norm_pair_abs` (`= 1`): "the norm of the pair is exactly 1 at every coil" (L1064)
-- `residual_pos` (KL13), `residual_tendsto_zero`: the residual is strictly positive at every finite coil and
+- `residual_pos` (KAL13), `residual_tendsto_zero`: the residual is strictly positive at every finite coil and
   converges to `0` ("none is arrived at", L983/L997)
-- `piswap_trace`: part (b), `π_swap(m·φ) = A' + B' = m` for every `δ` (L1066/L1040, KL15)
+- `piswap_trace`: part (b), `π_swap(m·φ) = A' + B' = m` for every `δ` (L1066/L1040, KAL15)
 
-**Reading choices** (quoting the Lean map `data/lean-scope-b/G6.md`, KL18 points 2, 5). The faces are defined
-arithmetically as `φ^{3k}`, `σ(φ)^{3k}` ("Defined arithmetically, KL18's content touches no other group");
+**Reading choices** (quoting the Lean map `data/lean-scope-b/G6.md`, KAL18 points 2, 5). The faces are defined
+arithmetically as `φ^{3k}`, `σ(φ)^{3k}` ("Defined arithmetically, KAL18's content touches no other group");
 the identity is stated in the index `n`, the coil form is the case `n = 3k` (B.5 L1263). "The norm is exactly
 1" has two formal readings the map names (`|N| = 1` or `N = (-1)ᵏ`); both are proved. Part (c) ("no coil is
 distinguished … the identity case cannot be located at one") is prose at that point by the map's finding
 (*distinguished* and *located at a coil* are undefined in the Note); its formal residue is that (a) and (b)
 hold for **every** `k`, which is exactly how the theorems are quantified, and that alone is encoded. The limit
-`r = 0` and KL12's *configuration* type (undefined in the Note) are not encoded.
+`r = 0` and KAL12's *configuration* type (undefined in the Note) are not encoded.
 
-## KL20 — the Star Independence Lemma (`ExistenceSystem/KL20.lean`, §4.6 Lemma 1)
+## KAL20 — the Star Independence Lemma (`ExistenceSystem/KAL20.lean`, §4.6 Lemma 1)
 
 Her statement (Note L124/L266/L647, verbatim): "π_∥ restricted to ℒ is injective; equivalently
 E_⊥ ∩ ℒ = {0}. The twelve-vector star admits no integer relation. Engine: irrationality of φ."
@@ -114,7 +114,7 @@ Formalised over the merged star module (`ExistenceSystem.Icosahedral`) and `ℚ(
 (`ExistenceSystem.Quadratic`), proved with no `sorry`, `admit`, or new axioms, as the Note's own
 proof (L649):
 
-- `no_integer_relation`: **KL20** — if the integer combination `∑ᵢ nᵢ Qᵢ` has vanishing parallel
+- `no_integer_relation`: **KAL20** — if the integer combination `∑ᵢ nᵢ Qᵢ` has vanishing parallel
   projection (`piParallel (n·) = 0`), then `n = 0`
 - `sigma_transfer`: "applying σ termwise gives `∑ nᵢ Qᵢ^⊥ = 0`" — a vanishing `π_∥` forces a vanishing
   `π_⊥`, via the one use of φ irrational (`Quadratic.embedPhi_injective`, `LinearIndependent ℤ ![1, φ]`)
@@ -124,20 +124,20 @@ proof (L649):
 - `perp_inter_lattice_eq_zero`: the equivalent geometric form `E_⊥ ∩ ℒ = {0}` on the actual lattice `ℒ = A(ℤ⁶)`
 - `parProj_injOn_lattice`: the first clause — `π_∥` restricted to `ℒ` is injective (`Set.InjOn`)
 
-**Reading choices** (quoting the map `data/lean-scope-b/report.md`, KL20/G2). `π_∥`/`π_⊥` are the
+**Reading choices** (quoting the map `data/lean-scope-b/report.md`, KAL20/G2). `π_∥`/`π_⊥` are the
 module's `piParallel`/`piPerp` on an integer coefficient vector (`∑ cᵢ qVecᵢ`); `parProj` is the
 physical projection of an actual vector of `ℝ⁶ = E_∥ ⊕ E_⊥` (its first three coordinates). The
 cut-and-project reading of injectivity (Baake–Moody–Richard–Sing [67], "Established, cited, never
 claimed", Note L272) and the numerical census of Appendix A.2 are not encoded.
 
-## KL27 — The Exact and Free Theorem (`ExistenceSystem/KL27.lean`, §7.3)
+## KAL27 — The Exact and Free Theorem (`ExistenceSystem/KAL27.lean`, §7.3)
 
 Her title (Note L138). Two parts, proved with no `sorry`, `admit`, or new axioms:
 
 **Part A — the two faces (over ℝ).** "The same two faces give a Lucas number when added and a Fibonacci number
 when subtracted" (L138):
 
-- `fold_eq_lucas`: `φ^{3k} + σ(φ)^{3k} = L_{3k}` (reuses KL18)
+- `fold_eq_lucas`: `φ^{3k} + σ(φ)^{3k} = L_{3k}` (reuses KAL18)
 - `diff_eq_sqrt5_fib`: `φ^{3k} - σ(φ)^{3k} = √5·F_{3k}` (Binet; Mathlib `Real.coe_fib_eq`)
 
 **Part B — one reflection, two eigenspaces (in her field `ℚ(√5) = QuadraticAlgebra ℚ 1 1`, `σ = star`).**
@@ -154,16 +154,16 @@ and `-1` and nothing else" (L138):
 - `reflection_decomposition`: every element splits as its `+1` half (the fold) plus its `-1` half (the difference)
 - `eigenvalue_eq_one_or_neg_one`: any `σ`-eigenvalue of a nonzero vector is `+1` or `-1` ("nothing else")
 
-**Reading choices** (quoting the map, KL27 points 2, 5, and §6b). "The two faces of every coil" are the
-ledger's pair `A = φ^{3k}`, `B = σ(φ)^{3k}`, "matching KL27's wording" (fold `L_{3k}`, difference `+√5·F_{3k}`)
+**Reading choices** (quoting the map, KAL27 points 2, 5, and §6b). "The two faces of every coil" are the
+ledger's pair `A = φ^{3k}`, `B = σ(φ)^{3k}`, "matching KAL27's wording" (fold `L_{3k}`, difference `+√5·F_{3k}`)
 rather than B.3's signed pair; the faces' values are taken over ℝ ("the lighter of the two routes"). The
 reflection content is the exact formal content the map assigns to "Exactness and freedom … are the two
 eigenvalues of one reflection"; the words *exogenous* and *freedom* "have no Lean counterpart" and are not
-encoded, nor is the choice between the two readings of "`δ` reads `√5·F_{3k}`". "Rests on KL15 and KL18" is
+encoded, nor is the choice between the two readings of "`δ` reads `√5·F_{3k}`". "Rests on KAL15 and KAL18" is
 carried as stated (the eigenspace and fold/difference identities use nothing from them beyond the shared
 objects).
 
-## KL19 — The NO BETTER Theorem (`ExistenceSystem/KL19.lean`, §4.8)
+## KAL19 — The NO BETTER Theorem (`ExistenceSystem/KAL19.lean`, §4.8)
 
 Her title (Note L716; list form L122), an impossibility result: a finite-range interaction assigns
 energy patch by patch, so a configuration's energy density is a fixed function of its finite-patch
@@ -193,14 +193,14 @@ difference" (unbounded-range interactions are undefined); the point sets, the ac
 (record note **H5(b)**, "the window is never defined, never shaped, never bounded"; hers to write)
 and the phason torus (**H5(a)**). The family is carried abstractly as a type `W`.
 
-## Near-admissibility — the ε-sibling of KL22 (`ExistenceSystem/NearAdmissibility.lean`)
+## Near-admissibility — the ε-sibling of KAL22 (`ExistenceSystem/NearAdmissibility.lean`)
 
 Kari A Light's statement, locked 2026-11-06: "A state is admissible to within ε on a window of length T
 exactly when its twist is no bigger than about ε/T. The states that pass this test but fail exact
 invariance are precisely the near-misses."
 
 - `phase_near_trivial_iff`: for `T > 0` and `0 ≤ ε < 2`, `e^{iuL}` stays within `ε` of `1` on `[0, T]`
-  iff `|L| ≤ 2·arcsin(ε/2)/T`. It is `KL22.phase_trivial_iff` with the same one-point evaluation, cut
+  iff `|L| ≤ 2·arcsin(ε/2)/T`. It is `KAL22.phase_trivial_iff` with the same one-point evaluation, cut
   down to fit the window. For `ε ≥ 2` the test passes every `L`, so the range is needed.
 - `NearMiss`: passes the test and `L ≠ 0`, the imperfect bifurcations of an exact closure.
 - `nearMiss_near_closure`: for triple products `A, B ∈ [M³, 8M³]` of the plain short sum with
@@ -214,11 +214,11 @@ the ceiling, and makes no claim about the Riemann hypothesis. The sum itself is 
 
 ## Layer 0 — shared modules
 
-Infrastructure the later statements share. Each module is one definition. KL18 imports `Lucas`; KL27
+Infrastructure the later statements share. Each module is one definition. KAL18 imports `Lucas`; KAL27
 imports `Quadratic`. The coil faces stay over ℝ. Nothing here proves `trace(ωⁿ) = Lₙ`.
 
 - `Lucas` (`ExistenceSystem/Lucas.lean`): `L₀ = 2`, `L₁ = 1`, `Lₙ₊₂ = Lₙ₊₁ + Lₙ`, and
-  `φⁿ + ψⁿ = Lₙ` (Note L1061). KL18's `lucas` is this definition.
+  `φⁿ + ψⁿ = Lₙ` (Note L1061). KAL18's `lucas` is this definition.
 - `Quadratic` (`ExistenceSystem/Quadratic.lean`): ℤ[φ] and ℚ(√5), `σ = star`, trace, norm, and the two
   real embeddings `embedPhi`, `embedPsi` (`QuadraticAlgebra.lift` at φ and at ψ). Note L214.
 - `Icosahedral` (`ExistenceSystem/Icosahedral.lean`): the six vectors, the normalised star, `Qᵢ^⊥`,
@@ -320,13 +320,13 @@ Summit key (one candidate, captain confirmed 2026-10-23), arbitrated in `SummitS
 - The tangent off the ride (Speiser 1934, for `ζ`: RH iff `ζ'` has no zero in `0 < Re s < 1/2`):
   not in Mathlib and not formalized here. It is not a frontier clause.
 
-KL10 `conserved_coord` has the alpha's shape for a gradient flow and is not applied: the ride is not
-that flow. KL10 is not imported.
+KAL10 `conserved_coord` has the alpha's shape for a gradient flow and is not applied: the ride is not
+that flow. KAL10 is not imported.
 
 ### The one lock, three faces (`ExistenceSystem/SummitFrontiers.lean`)
 
 `stripZeroFree` is the summit's single undischarged seam. `SummitFrontiers` records the captain's two
-routes (scout report `data/summit-force-s1/report.md`) as named frontiers in the KL16/KL19 discipline —
+routes (scout report `data/summit-force-s1/report.md`) as named frontiers in the KAL16/KAL19 discipline —
 each a named `Prop` with a proved adapter to `stripZeroFree`, never a `sorry`, never a false reduction.
 It claims no RH and proves no RH; the summit chain is untouched.
 
@@ -342,7 +342,7 @@ It claims no RH and proves no RH; the summit chain is untouched.
   spectral parameter `γ` forces `Re = 1/2` (`zeroLine_of_hilbertPolya`, adapter
   `stripZeroFree_of_hilbertPolya`, an implication).
 - Route 2, counting (method of carrying): `ZeroCount` carries the discreteness of the zeros (finitely
-  many up to each height — a genuine theorem, not in Mathlib for this product; the KL16 `SplittingData`
+  many up to each height — a genuine theorem, not in Mathlib for this product; the KAL16 `SplittingData`
   pattern). From it `N`, `N₀`, and `CountsAgree` (`N₀(T) = N(T) ∀T`) are defined and
   `countsAgree_iff_stripZeroFree` is fully proved. The functional-equation symmetry gives `N(T)` but is
   blind to on/off-line (off-line zeros come in line-symmetric pairs that count identically), so this face
@@ -376,13 +376,13 @@ no `sorry`, `admit`, or new axiom:
 - The twelve-star. `golden_pow`, `zphi_frobenius`, `twelve_star_pow`: the `p`-th power returns each
   coordinate of `Icosahedral.qRaw` to itself or to its mirror `σ`, by the Note sign alone
 - The four perfect ideals as moduli. `perfect_ideal_level`: an ideal of `ℤ[φ]` of norm `3,928,320` holds
-  no rational integer but multiples of `20`. `perfect_ideals_judge`: `p` modulo each of KL16's four
+  no rational integer but multiples of `20`. `perfect_ideals_judge`: `p` modulo each of KAL16's four
   ideals judges. `perfect_ideals_integers`: all four hold exactly the multiples of `81,840`
 - The class. `quadrant_judges_class`, `quadrant_reads_form`: `(+,+)` exactly when `p = x² + 5y²`, `(−,−)`
   exactly when `p = 2x² + 2xy + 3y²`. `principal_iff_quadrant`, `ideal_norm_form`
 
 Not encoded, no verdict: her 12 as she sees it; any placement of the four perfect ideals at the four sign
-quadrants; the field `ℚ(i, √5)`; the operator whose spectrum is the zeros. KL16's `SplittingData` stays
+quadrants; the field `ℚ(i, √5)`; the operator whose spectrum is the zeros. KAL16's `SplittingData` stays
 the borrowed hypothesis it is there. The reading choices are in the module header.
 
 Check: `lake env lean checks/LengthJudgementSpec.lean`.

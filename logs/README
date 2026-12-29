@@ -10,7 +10,7 @@ The item name is the module after `ExistenceSystem` in the declaration name.
 Do not append to a shared logs/lake-build.log or logs/print-axioms.log.
 A branch records one item, and does not rewrite the others:
 
-    checks/item-logs.sh KL13
+    checks/item-logs.sh KAL13
 
 With no argument, checks/item-logs.sh records every item in checks/PrintAxioms.lean.
 Append a fully qualified `#print axioms ExistenceSystem.<Item>.<decl>` line there.

@@ -1,13 +1,13 @@
 module
 
 /-
-NEAR-ADMISSIBILITY — the ε-sibling of the Admissibility Lemma (KL22). All mathematics: Kari A Light.
+NEAR-ADMISSIBILITY — the ε-sibling of the Admissibility Lemma (KAL22). All mathematics: Kari A Light.
 
 Her statement, locked 2026-11-06, verbatim:
 "A state is admissible to within ε on a window of length T exactly when its twist is no bigger than
 about ε/T. The states that pass this test but fail exact invariance are precisely the near-misses."
 
-`KL22.phase_trivial_iff` says `e^{ik·u} = 1` for **every** translation `u` iff `k = 0`, by the single
+`KAL22.phase_trivial_iff` says `e^{ik·u} = 1` for **every** translation `u` iff `k = 0`, by the single
 evaluation `u = π/k_j`. This module changes one thing: "every `u`" becomes "every `u` on a window of
 length `T`", and "`= 1`" becomes "within `ε` of `1`". `phase_near_trivial_iff` is that lemma, proved
 by the same one-point evaluation, the translation now shortened to fit the window. It is the
@@ -25,7 +25,7 @@ This module NAMES the near-misses. It does not bound their count, it does not pr
 does not lower the ceiling, and it makes no claim about the Riemann hypothesis.
 -/
 public import Mathlib
-public import ExistenceSystem.KL22
+public import ExistenceSystem.KAL22
 
 @[expose] public section
 
@@ -70,7 +70,7 @@ theorem windowModulus_lt_pi {ε : ℝ} (h2 : ε < 2) : windowModulus ε < π := 
 
 /-! ## The ε-sibling of `phase_trivial_iff` -/
 
-/-- **The ε-sibling of the Admissibility Lemma's analytic step (`KL22.phase_trivial_iff`).** "A state
+/-- **The ε-sibling of the Admissibility Lemma's analytic step (`KAL22.phase_trivial_iff`).** "A state
 is admissible to within ε on a window of length T exactly when its twist is no bigger than about
 ε/T." A phase `e^{iuL}` stays within `ε` of `1` for every `u` in a window of length `T` iff
 `|L| ≤ 2·arcsin(ε/2)/T`. Her proof evaluates at `u = π/k_j`; this one evaluates at the same point,
@@ -234,7 +234,7 @@ theorem near_band_at_critical (M : ℝ) (hM : 0 < M) :
 
 /-! ## Her lemma is the `ε = 0` face -/
 
-/-- **`KL22.phase_trivial_iff` is the `ε = 0` face.** Her hypothesis, `e^{ik·u} = 1` for every
+/-- **`KAL22.phase_trivial_iff` is the `ε = 0` face.** Her hypothesis, `e^{ik·u} = 1` for every
 translation, holds iff in every direction the phase passes the `ε = 0` test on one window of any
 length `T > 0`. Exact invariance is what the test sees with no imperfection allowed. -/
 theorem phase_trivial_iff_window (k : Fin 3 → ℝ) {T : ℝ} (hT : 0 < T) :
@@ -243,7 +243,7 @@ theorem phase_trivial_iff_window (k : Fin 3 → ℝ) {T : ℝ} (hT : 0 < T) :
         ‖Complex.exp (Complex.I * (↑(u * (k ⬝ᵥ v)) : ℂ)) - 1‖ ≤ 0 := by
   constructor
   · intro h v u _
-    rw [(KL22.phase_trivial_iff k).mp h]
+    rw [(KAL22.phase_trivial_iff k).mp h]
     simp
   · intro h u
     have hle := (phase_near_trivial_iff (k ⬝ᵥ u) T 0 hT le_rfl two_pos).mp (h u)

@@ -1,0 +1,3 @@
+'ExistenceSystem.KAL14.fixedPoint_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL14.ascent_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

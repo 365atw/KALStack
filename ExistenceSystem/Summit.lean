@@ -21,15 +21,15 @@ SUMMIT KEY (captain confirmed, 2026-10-23) — add as ONE CANDIDATE APPROACH, no
 Her words: "tangential extrapolation at the entropy-static-face dimension."
 
 Settled sharpening (captain, 2026-10-23). The free direction — the one the flow
-cannot change, her KL9/KL10 conservation — is the alpha, the beginning of the
+cannot change, her KAL9/KAL10 conservation — is the alpha, the beginning of the
 infinite ride along `Re(s) = 1/2`. The omega, the static face, is never reached:
 endless by design, no last point. The candidate asks whether that alpha, forced
 along `Re(s) = 1/2` with no terminating omega, pins every nontrivial zero to
 `Re(s) = 1/2`.
 
-KL9 is not a module in this repository. KL10 (`ExistenceSystem/KL10.lean`,
+KAL9 is not a module in this repository. KAL10 (`ExistenceSystem/KAL10.lean`,
 `conserved_coord`) is a linear coordinate constant along a gradient flow
-`ẋ = -Γ∇J`. That flow is not this trajectory, so KL10 is not imported and is not
+`ẋ = -Γ∇J`. That flow is not this trajectory, so KAL10 is not imported and is not
 applied. What closes here is the same shape on the critical ride: the real part
 is constantly `1/2`, and its derivative is `0`. The ride's imaginary part has no
 upper bound. The extrapolation from that pair of facts to the zero line is
@@ -807,7 +807,7 @@ def criticalPoint (t : ℝ) : ℂ := (1 / 2 : ℂ) + (t : ℂ) * Complex.I
 
 /-- Alpha. The free direction of this ride is its real part, constantly `1/2`.
 
-KL10 `conserved_coord` is this shape for a gradient flow. It is not applied: this
+KAL10 `conserved_coord` is this shape for a gradient flow. It is not applied: this
 path is not a solution of `ẋ = -Γ∇J`. -/
 theorem alphaForced (t : ℝ) : (criticalPoint t).re = 1 / 2 := by
   simp [criticalPoint, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re,

@@ -10,7 +10,7 @@ or a shape (map, §6a U28); they stay parameters. The reduction she divides by `
 is the scalar density at L621, not a measure on an invented domain.
 
 Note L615: "Every term in J is indexed by a relation ∑ G = 0 in ℤ⁶; nothing else may
-appear." The carrier of a general term, at every order, is not fixed (map, KL22). A term
+appear." The carrier of a general term, at every order, is not fixed (map, KAL22). A term
 of `J` in this module is one summand of the uniform-sector density at L621.
 
 Note L619 contributes `η²μ cos` per signed `T₁` relation. Note L602 writes the same cubic

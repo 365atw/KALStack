@@ -1,5 +1,0 @@
-'ExistenceSystem.KL2.minpoly_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ExistenceSystem.KL2.minpoly_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ExistenceSystem.KL2.carries_minpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ExistenceSystem.KL2.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit=0
