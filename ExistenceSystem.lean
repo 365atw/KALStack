@@ -31,6 +31,7 @@ public import ExistenceSystem.KAL13
 public import ExistenceSystem.KAL14
 public import ExistenceSystem.KAL15
 public import ExistenceSystem.KAL16
+public import ExistenceSystem.SplittingExists
 public import ExistenceSystem.KAL17
 public import ExistenceSystem.KAL18
 public import ExistenceSystem.KAL19
@@ -73,7 +74,7 @@ The numbering follows Kari A Light’s Note. The 27 KAL modules keep its numbers
 * `KAL13`  Multiplication by φ⁻³ preserves strict positivity at every finite iteration.
 * `KAL14`  The residual map has a unique fixed point at zero and the iterates converge to it.
 * `KAL15`  The two shifted conjugate terms mφ − δ and m(1 − φ) + δ sum to m.
-* `KAL16`  Given prime splitting data, four perfect ideals of ℤ[φ] form two conjugate pairs.
+* `KAL16`  Four perfect ideals of ℤ[φ] form two conjugate pairs.
 * `KAL17`  The assumed block implications and character identities give one scalar per summand.
 * `KAL18`  φⁿ + (1 − φ)ⁿ is the Lucas number Lₙ. The second summand tends to zero.
 * `KAL19`  Equal patch frequencies give equal energy densities for every finite-range interaction.

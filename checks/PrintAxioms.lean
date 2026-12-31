@@ -68,6 +68,19 @@ depending on an `open` scope.
 #print axioms ExistenceSystem.KAL16.classical_perfect_numbers_do_not_lift
 #print axioms ExistenceSystem.KAL16.KAL16_four_perfect_ideals
 
+#print axioms ExistenceSystem.KAL16.Concrete.tsq
+#print axioms ExistenceSystem.KAL16.Concrete.st
+#print axioms ExistenceSystem.KAL16.Concrete.normCast
+#print axioms ExistenceSystem.KAL16.Concrete.inert
+#print axioms ExistenceSystem.KAL16.Concrete.conjSpan
+#print axioms ExistenceSystem.KAL16.Concrete.splitNorm
+#print axioms ExistenceSystem.KAL16.Concrete.normPrime
+#print axioms ExistenceSystem.KAL16.Concrete.different
+#print axioms ExistenceSystem.KAL16.Concrete.splittingData
+#print axioms ExistenceSystem.KAL16.Concrete.four_perfect_ideals
+#print axioms ExistenceSystem.KAL16.Concrete.sigma_orbits
+#print axioms ExistenceSystem.KAL16.Concrete.classical_non_lift
+
 #print axioms ExistenceSystem.KAL14.fixedPoint_eq_zero
 #print axioms ExistenceSystem.KAL14.ascent_tendsto_zero
 

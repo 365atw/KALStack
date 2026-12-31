@@ -39,7 +39,7 @@ All mathematics: Kari A Light.
 | [KAL13](ExistenceSystem/KAL13.lean) | Multiplication by φ⁻³ preserves strict positivity at every finite iteration. |
 | [KAL14](ExistenceSystem/KAL14.lean) | The residual map has a unique fixed point at zero and the iterates converge to it. |
 | [KAL15](ExistenceSystem/KAL15.lean) | The two shifted conjugate terms mφ − δ and m(1 − φ) + δ sum to m. |
-| [KAL16](ExistenceSystem/KAL16.lean) | Given prime splitting data, four perfect ideals of ℤ[φ] form two conjugate pairs. |
+| [KAL16](ExistenceSystem/KAL16.lean) | Four perfect ideals of ℤ[φ] form two conjugate pairs. |
 | [KAL17](ExistenceSystem/KAL17.lean) | The assumed block implications and character identities give one scalar per summand. |
 | [KAL18](ExistenceSystem/KAL18.lean) | φⁿ + (1 − φ)ⁿ is the Lucas number Lₙ. The second summand tends to zero. |
 | [KAL19](ExistenceSystem/KAL19.lean) | Equal patch frequencies give equal energy densities for every finite-range interaction. |
@@ -162,8 +162,8 @@ statements listed in [LengthJudgementSpec.lean](checks/LengthJudgementSpec.lean)
 
 The module leaves open how her 12 relates to this reading and any assignment of
 the four perfect ideals to the four sign quadrants. It does not construct ℚ(i, √5)
-or an operator whose spectrum gives the zeros. The ideal statements use the
-`SplittingData` hypothesis from KAL16.
+or an operator whose spectrum gives the zeros. The ideal statements accept any
+`SplittingData`, including KAL16’s `Concrete.splittingData`.
 
 ## Sources and labels
 
@@ -313,12 +313,14 @@ word *total*, and `E = mc²` are not encoded.
 ## [KAL16](ExistenceSystem/KAL16.lean) · Perfect ideals in ℤ[φ]
 
 For a nonzero ideal 𝔞, perfection means that the sum of the norms of its ideal
-divisors is twice its norm. The following results assume `SplittingData` for the
-primes 2, 3, 5, 7, 11, 31 and 127. The repository does not construct these data.
+divisors is twice its norm. [SplittingExists](ExistenceSystem/SplittingExists.lean) constructs
+`KAL16.Concrete.splittingData` for the primes 2, 3, 5, 7, 11, 31 and 127.
+The original statements take `SplittingData` as an argument. In
+`KAL16.Concrete` the following results hold without hypotheses.
 
 - `four_perfect_ideals` gives four perfect ideals of norm 3,928,320.
 - `sigma_orbits` proves distinctness and identifies two conjugate pairs.
-- `classical_perfect_numbers_do_not_lift` rules out the principal ideals generated
+- `classical_non_lift` rules out the principal ideals generated
   by 6, 28, 496 and 8128.
 
 The claim of exhaustiveness through norm 10¹⁰ in `KAL16_four_perfect_ideals`

@@ -13,7 +13,8 @@ and form two conjugate pairs.
   `sigma_orbits` proves pairwise distinctness and describes conjugation.
 * `classical_perfect_numbers_do_not_lift` rules out the principal ideals of 6, 28, 496 and 8128.
 
-These last three results assume `SplittingData`. The module does not construct it.
+These three results take `SplittingData` as an argument. `ExistenceSystem.SplittingExists`
+constructs the data and proves the unconditional versions in `KAL16.Concrete`.
 `KAL16_four_perfect_ideals` also assumes `ExhaustiveToBound sd (10 ^ 10)` for the
 exhaustiveness clause of the Note, §2.4. No search up to that bound is formalized.
 
@@ -304,9 +305,9 @@ lemma sigmaIdeal_mul_coprime {I J : Ideal (𝓞 K)} (hI : I ≠ ⊥) (hJ : J ≠
 The Note at L402 says "11 and 31 both split in ℤ[φ] since both are ≡1 (mod 5)".
 The next structure records the required factorisations, norms and conjugations. -/
 
-/-- Assumed prime splitting in ℤ[φ] for §2.4 of the Note.
+/-- Prime splitting in ℤ[φ] for §2.4 of the Note.
 The primes 2, 3, 7 and 127 are inert, 5 ramifies, and 11 and 31 split into
-conjugate pairs. This repository constructs no term of `SplittingData`. -/
+conjugate pairs. See `Concrete.splittingData` in `ExistenceSystem.SplittingExists`. -/
 structure SplittingData where
   /-- `5` ramifies: `(√5)` is a prime above `5`. -/
   p5 : Ideal (𝓞 K)
