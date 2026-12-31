@@ -36,6 +36,14 @@ depending on an `open` scope.
 #print axioms ExistenceSystem.KAL3.minimizers_ncard
 #print axioms ExistenceSystem.KAL3.flow_eq_neg_deriv
 
+#print axioms ExistenceSystem.KAL11.lattice_add
+#print axioms ExistenceSystem.KAL11.lattice_neg
+#print axioms ExistenceSystem.KAL11.lattice_sub
+#print axioms ExistenceSystem.KAL11.lattice_periodic
+#print axioms ExistenceSystem.KAL11.unique_lift
+#print axioms ExistenceSystem.KAL11.pattern_never_repeats
+#print axioms ExistenceSystem.KAL11.ascent
+
 #print axioms ExistenceSystem.KAL12.free
 #print axioms ExistenceSystem.KAL12.bound
 #print axioms ExistenceSystem.KAL12.free_iff_not_bound_of_nonneg

@@ -20,7 +20,7 @@ All mathematics: Kari A Light.
 ## KAL index
 
 <details>
-<summary>Show the 26 Lean modules in the Note’s order and the premise associated with KAL11</summary>
+<summary>Show the 27 Lean modules in the Note’s order</summary>
 
 | Entry | Mathematical content |
 | --- | --- |
@@ -34,7 +34,7 @@ All mathematics: Kari A Light.
 | [KAL8](ExistenceSystem/KAL8.lean) | All shifts along a symmetry subspace minimize the restricted energy. A linear bias separates the quartic wells. |
 | [KAL9](ExistenceSystem/KAL9.lean) | Nonnegative mobility gives energy dissipation. With the mean derivative formula, equal endpoint stresses conserve the mean. |
 | [KAL10](ExistenceSystem/KAL10.lean) | For symmetric mobility, a translation symmetry along an eigenvector gives a conserved coordinate. |
-| KAL11 | KAL19 assumes equal patch frequencies within each local-isomorphism class. There is no separate KAL11 module. |
+| [KAL11](ExistenceSystem/KAL11.lean) | The Ascent. A nonempty pattern cut by a bounded window has no nonzero period. Each point lifts uniquely to the periodic lattice. |
 | [KAL12](ExistenceSystem/KAL12.lean) | A positive residual is free and a zero residual is bound. |
 | [KAL13](ExistenceSystem/KAL13.lean) | Multiplication by φ⁻³ preserves strict positivity at every finite iteration. |
 | [KAL14](ExistenceSystem/KAL14.lean) | The residual map has a unique fixed point at zero and the iterates converge to it. |
@@ -269,6 +269,17 @@ Note L104: "Every continuous symmetry of a potential is an exactly conserved qua
 - `conserved_along_neg_gradient`: the gradient flow `ẋ = −∇J` (`Γ = id`)
 
 Her `C¹` is `ContDiff ℝ 1`, on a complete real inner-product space. The formal statement is the body's one-parameter translation (Note L909). The list form's "every continuous symmetry", read as a general group action, is not encoded: the Note defines no such action, and A19 marks that case as a different object. The flow is a hypothesis on a curve; existence of solutions is not claimed. The prose after L911 is not encoded.
+
+## [KAL11](ExistenceSystem/KAL11.lean) · The Ascent
+
+“What is open and never-repeating on this rung is whole and periodic one rung up.”
+(Note L106 and L464–L466)
+
+For a bounded window and a nonempty pattern, `ascent` proves that the pattern
+has no nonzero period, every lattice vector is a period of the six-dimensional
+lattice, and each pattern point lifts to exactly one lattice point. The proof
+uses the injectivity results of KAL20 and KAL21. It does not cover the path
+from pentagon to icosahedron.
 
 ## [KAL12](ExistenceSystem/KAL12.lean) · Free and bound
 
