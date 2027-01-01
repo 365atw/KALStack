@@ -1,0 +1,8 @@
+'ExistenceSystem.KAL11.lattice_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL11.lattice_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL11.lattice_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL11.lattice_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL11.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL11.pattern_never_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExistenceSystem.KAL11.ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

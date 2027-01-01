@@ -36,6 +36,14 @@ depending on an `open` scope.
 #print axioms ExistenceSystem.KAL3.minimizers_ncard
 #print axioms ExistenceSystem.KAL3.flow_eq_neg_deriv
 
+#print axioms ExistenceSystem.KAL11.lattice_add
+#print axioms ExistenceSystem.KAL11.lattice_neg
+#print axioms ExistenceSystem.KAL11.lattice_sub
+#print axioms ExistenceSystem.KAL11.lattice_periodic
+#print axioms ExistenceSystem.KAL11.unique_lift
+#print axioms ExistenceSystem.KAL11.pattern_never_repeats
+#print axioms ExistenceSystem.KAL11.ascent
+
 #print axioms ExistenceSystem.KAL12.free
 #print axioms ExistenceSystem.KAL12.bound
 #print axioms ExistenceSystem.KAL12.free_iff_not_bound_of_nonneg
@@ -59,6 +67,19 @@ depending on an `open` scope.
 #print axioms ExistenceSystem.KAL16.sigma_orbits
 #print axioms ExistenceSystem.KAL16.classical_perfect_numbers_do_not_lift
 #print axioms ExistenceSystem.KAL16.KAL16_four_perfect_ideals
+
+#print axioms ExistenceSystem.KAL16.Concrete.tsq
+#print axioms ExistenceSystem.KAL16.Concrete.st
+#print axioms ExistenceSystem.KAL16.Concrete.normCast
+#print axioms ExistenceSystem.KAL16.Concrete.inert
+#print axioms ExistenceSystem.KAL16.Concrete.conjSpan
+#print axioms ExistenceSystem.KAL16.Concrete.splitNorm
+#print axioms ExistenceSystem.KAL16.Concrete.normPrime
+#print axioms ExistenceSystem.KAL16.Concrete.different
+#print axioms ExistenceSystem.KAL16.Concrete.splittingData
+#print axioms ExistenceSystem.KAL16.Concrete.four_perfect_ideals
+#print axioms ExistenceSystem.KAL16.Concrete.sigma_orbits
+#print axioms ExistenceSystem.KAL16.Concrete.classical_non_lift
 
 #print axioms ExistenceSystem.KAL14.fixedPoint_eq_zero
 #print axioms ExistenceSystem.KAL14.ascent_tendsto_zero

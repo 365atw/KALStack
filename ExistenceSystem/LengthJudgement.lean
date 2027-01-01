@@ -37,8 +37,8 @@ checks the corresponding theorem here.
 6. The twelve-star under the `p`-th power. `golden_pow`, `zphi_frobenius`, `twelve_star_pow`:
    the star returns as itself or as the mirrored star, and which is the Note sign alone.
 7. The four perfect ideals as moduli. `perfect_ideal_level`, `judges_of_level`,
-   `perfect_ideals_judge`, `perfect_ideals_integers`. KAL16's `SplittingData` stays the borrowed
-   named hypothesis it is there; it is used only to name the four ideals.
+   `perfect_ideals_judge`, `perfect_ideals_integers`. KAL16's `SplittingData` is used
+   only to name the four ideals.
 8. The class. `quadrant_of_principal`, `quadrant_of_nonprincipal`, `ideal_norm_form`,
    `quadrant_judges_class`, `principal_iff_quadrant`, `quadrant_reads_form`: the two forms for
    split primes. The proof uses `TheThing.class_eq_one_or_p₂`.
@@ -723,7 +723,7 @@ theorem judges_of_level {S : Type*} [CommRing S] (I : Ideal S)
   exact h'
 
 /-- **Each of the four perfect ideals judges.** `p` read modulo any one of KAL16's four perfect
-ideals determines `χ_{−20}(p)`. The ideals are built from KAL16's borrowed `SplittingData`; the
+ideals determines `χ_{−20}(p)`. The ideals are built from KAL16's `SplittingData`; the
 judging itself uses only their norm. Each ideal judges alone; the two choices that tell the four
 ideals apart (which prime above 11, which above 31) play no part. -/
 theorem perfect_ideals_judge (sd : KAL16.SplittingData) :

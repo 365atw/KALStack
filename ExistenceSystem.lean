@@ -25,11 +25,13 @@ public import ExistenceSystem.KAL7
 public import ExistenceSystem.KAL8
 public import ExistenceSystem.KAL9
 public import ExistenceSystem.KAL10
+public import ExistenceSystem.KAL11
 public import ExistenceSystem.KAL12
 public import ExistenceSystem.KAL13
 public import ExistenceSystem.KAL14
 public import ExistenceSystem.KAL15
 public import ExistenceSystem.KAL16
+public import ExistenceSystem.SplittingExists
 public import ExistenceSystem.KAL17
 public import ExistenceSystem.KAL18
 public import ExistenceSystem.KAL19
@@ -55,7 +57,7 @@ the role of the strip hypothesis. `LengthJudgement.agreement` and
 
 ## KAL index
 
-The numbering follows Kari A Light’s Note. The 26 KAL modules keep its numbers; the Note writes KL1 for KAL1.
+The numbering follows Kari A Light’s Note. The 27 KAL modules keep its numbers; the Note writes KL1 for KAL1.
 
 * `KAL1`  For n ≥ 2 the positive root of xⁿ = x + 1 is unique and decreases to 1 as n grows.
 * `KAL2`  Every rational polynomial vanishing at φ is divisible by X² − X − 1.
@@ -67,12 +69,12 @@ The numbering follows Kari A Light’s Note. The 26 KAL modules keep its numbers
 * `KAL8`  All shifts along a symmetry subspace minimize the restricted energy. A linear bias separates the quartic wells.
 * `KAL9`  Nonnegative mobility gives energy dissipation. With the mean derivative formula, equal endpoint stresses conserve the mean.
 * `KAL10`  For symmetric mobility, a translation symmetry along an eigenvector gives a conserved coordinate.
-* `KAL11`  KAL19 assumes equal patch frequencies within each local-isomorphism class. There is no separate KAL11 module.
+* `KAL11`  The Ascent. A nonempty pattern cut by a bounded window has no nonzero period. Each point lifts uniquely to the periodic lattice.
 * `KAL12`  A positive residual is free and a zero residual is bound.
 * `KAL13`  Multiplication by φ⁻³ preserves strict positivity at every finite iteration.
 * `KAL14`  The residual map has a unique fixed point at zero and the iterates converge to it.
 * `KAL15`  The two shifted conjugate terms mφ − δ and m(1 − φ) + δ sum to m.
-* `KAL16`  Given prime splitting data, four perfect ideals of ℤ[φ] form two conjugate pairs.
+* `KAL16`  Four perfect ideals of ℤ[φ] form two conjugate pairs.
 * `KAL17`  The assumed block implications and character identities give one scalar per summand.
 * `KAL18`  φⁿ + (1 − φ)ⁿ is the Lucas number Lₙ. The second summand tends to zero.
 * `KAL19`  Equal patch frequencies give equal energy densities for every finite-range interaction.
