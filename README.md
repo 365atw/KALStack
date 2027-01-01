@@ -34,7 +34,7 @@ All mathematics: Kari A Light.
 | [KAL8](ExistenceSystem/KAL8.lean) | All shifts along a symmetry subspace minimize the restricted energy. A linear bias separates the quartic wells. |
 | [KAL9](ExistenceSystem/KAL9.lean) | Nonnegative mobility gives energy dissipation. With the mean derivative formula, equal endpoint stresses conserve the mean. |
 | [KAL10](ExistenceSystem/KAL10.lean) | For symmetric mobility, a translation symmetry along an eigenvector gives a conserved coordinate. |
-| [KAL11](ExistenceSystem/KAL11.lean) | The Ascent. A nonempty pattern cut by a bounded window has no nonzero period. Each point lifts uniquely to the periodic lattice. |
+| [KAL11](ExistenceSystem/KAL11.lean) | The Ascent is a structural method in the Note (pentagon, icosahedron and dodecahedron, then the six-dimensional lattice). The theorem proves the key sentence at L466, “What is open and never-repeating on this rung is whole and periodic one rung up.” It does not prove the whole path. |
 | [KAL12](ExistenceSystem/KAL12.lean) | A positive residual is free and a zero residual is bound. |
 | [KAL13](ExistenceSystem/KAL13.lean) | Multiplication by φ⁻³ preserves strict positivity at every finite iteration. |
 | [KAL14](ExistenceSystem/KAL14.lean) | The residual map has a unique fixed point at zero and the iterates converge to it. |
@@ -272,14 +272,16 @@ Her `C¹` is `ContDiff ℝ 1`, on a complete real inner-product space. The forma
 
 ## [KAL11](ExistenceSystem/KAL11.lean) · The Ascent
 
-“What is open and never-repeating on this rung is whole and periodic one rung up.”
-(Note L106 and L464–L466)
+In Kari A Light’s Note, The Ascent is a structural method. It leads from the pentagon
+to the icosahedron and dodecahedron, then to the six-dimensional lattice.
+The theorem `ascent` proves the key sentence at L466 for the lattice and its pattern.
+It does not prove the whole path.
 
-For a bounded window and a nonempty pattern, `ascent` proves that the pattern
-has no nonzero period, every lattice vector is a period of the six-dimensional
-lattice, and each pattern point lifts to exactly one lattice point. The proof
-uses the injectivity results of KAL20 and KAL21. It does not cover the path
-from pentagon to icosahedron.
+“What is open and never-repeating on this rung is whole and periodic one rung up.”
+
+For a nonempty pattern cut by a bounded window, `ascent` proves that the pattern
+has no nonzero period, every lattice vector is a period of the lattice, and each
+pattern point lifts uniquely to the lattice (KAL20 and KAL21).
 
 ## [KAL12](ExistenceSystem/KAL12.lean) · Free and bound
 
