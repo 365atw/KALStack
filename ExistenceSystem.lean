@@ -69,7 +69,7 @@ The numbering follows Kari A Light’s Note. The 27 KAL modules keep its numbers
 * `KAL8`  All shifts along a symmetry subspace minimize the restricted energy. A linear bias separates the quartic wells.
 * `KAL9`  Nonnegative mobility gives energy dissipation. With the mean derivative formula, equal endpoint stresses conserve the mean.
 * `KAL10`  For symmetric mobility, a translation symmetry along an eigenvector gives a conserved coordinate.
-* `KAL11`  The Ascent. A nonempty pattern cut by a bounded window has no nonzero period. Each point lifts uniquely to the periodic lattice.
+* `KAL11`  The Ascent is a structural method in the Note (pentagon, icosahedron and dodecahedron, then the six-dimensional lattice). The theorem proves the key sentence at L466, “What is open and never-repeating on this rung is whole and periodic one rung up.” It does not prove the whole path.
 * `KAL12`  A positive residual is free and a zero residual is bound.
 * `KAL13`  Multiplication by φ⁻³ preserves strict positivity at every finite iteration.
 * `KAL14`  The residual map has a unique fixed point at zero and the iterates converge to it.

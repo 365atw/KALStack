@@ -5,7 +5,12 @@ public import ExistenceSystem.KAL21
 /-!
 # KAL11. The Ascent
 
-Note L106 and L464–L466: "What is open and never-repeating on this rung is whole and periodic one rung up."
+In Kari A Light’s Note, The Ascent is a structural method. It leads from the pentagon
+to the icosahedron and dodecahedron, then to the six-dimensional lattice.
+The theorem `ascent` proves the key sentence at L466 for the lattice and its pattern.
+It does not prove the whole path.
+
+“What is open and never-repeating on this rung is whole and periodic one rung up.”
 
 The upper rung is the lattice `L = A(ℤ⁶)` in ℝ⁶. The lower rung is the pattern cut from it:
 the parallel shadows of the lattice points whose perpendicular shadow lies in a bounded window `W`.
@@ -16,7 +21,6 @@ the parallel shadows of the lattice points whose perpendicular shadow lies in a 
 * `ascent` puts the three together.
 
 The proof uses the injectivity of the two projections on the lattice (KAL20, KAL21).
-The path from pentagon to icosahedron is outside this statement.
 
 All mathematics: Kari A Light.
 -/
